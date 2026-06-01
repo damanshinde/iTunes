@@ -1,0 +1,46 @@
+<div class="page">
+  <header class="header">
+    <app-search-bar (searchArtist)="searchAlbums($event)"></app-search-bar>
+  </header>
+
+  <main class="content">
+    <section class="results-section">
+      <h1>
+        @if (hasSearched()) {
+          {{ albums().length }} results for '{{ artistName() | titlecase }}'
+        } @else {
+          Search Albums by ArtistName:
+        }
+      </h1>
+
+      <div class="divider"></div>
+
+      @if (isLoading()) {
+        <p class="message">Loading albums...</p>
+      }
+
+      @if (errorMessage()) {
+        <p class="message error">{{ errorMessage() }}</p>
+      }
+
+      @if (!isLoading() && !errorMessage() && hasSearched() && albums().length === 0) {
+        <p class="message">No albums found for '{{ artistName() | titlecase }}'.</p>
+      }
+
+      @if (albums().length > 0) {
+        <div class="album-grid">
+          @for (album of albums(); track album.collectionId) {
+            <article class="album-card">
+              <img
+                class="album-image"
+                [src]="album.artworkUrl100"
+                [alt]="album.collectionName"
+              />
+              <h2>{{ album.collectionName }}</h2>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </main>
+</div>

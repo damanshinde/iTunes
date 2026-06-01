@@ -1,0 +1,35 @@
+.search-box {
+  position: relative;
+  width: min(100%, 420px);
+}
+
+input {
+  width: 100%;
+  padding: 0.95rem 3rem 0.95rem 1.25rem;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  font-size: 1rem;
+  color: #1f2a37;
+  background: #ffffff;
+}
+
+input::placeholder {
+  color: #a0a7b4;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: #7b8794;
+}
